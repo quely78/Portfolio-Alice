@@ -3,12 +3,15 @@ import { projects } from '@/data/projects'
 import type { ProjectCategory } from '@/types'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { Button } from '@/components/ui/Button'
+import { PostGallery } from '@/components/ui/PostGallery'
 
 const filters: ('Todos' | ProjectCategory)[] = ['Todos', 'Front-end', 'Full-stack', 'Produto', 'Design']
 
 export function Projects() {
   const [filter, setFilter] = useState<(typeof filters)[number]>('Todos')
   const [open, setOpen] = useState<string | null>(null)
+  const [galleryId, setGalleryId] = useState<string | null>(null)
+  const galleryProject = projects.find((p) => p.id === galleryId)
   const visible = projects.filter((p) => filter === 'Todos' || p.categories.includes(filter))
 
   return (
@@ -52,6 +55,7 @@ export function Projects() {
                   <Button variant="outline" className="!px-3 !py-2" aria-expanded={expanded} onClick={() => setOpen(expanded ? null : p.id)}>
                     {expanded ? 'Fechar' : 'Ver detalhes'}
                   </Button>
+                  {p.gallery && <Button className="!px-3 !py-2" onClick={() => setGalleryId(p.id)}>Ver posts</Button>}
                   {p.links?.case && <Button href={p.links.case} className="!px-3 !py-2" target="_blank" rel="noopener noreferrer">Case</Button>}
                   {p.links?.github && <Button href={p.links.github} variant="outline" className="!px-3 !py-2" target="_blank" rel="noopener noreferrer">GitHub</Button>}
                   {p.links?.site && <Button href={p.links.site} variant="outline" className="!px-3 !py-2" target="_blank" rel="noopener noreferrer">Site</Button>}
@@ -61,6 +65,9 @@ export function Projects() {
           )
         })}
       </div>
+      {galleryProject?.gallery && (
+        <PostGallery title={galleryProject.name} sets={galleryProject.gallery} onClose={() => setGalleryId(null)} />
+      )}
     </section>
   )
 }

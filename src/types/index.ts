@@ -13,6 +13,13 @@ export interface Project {
   stack: string[]
   links?: { case?: string; github?: string; site?: string }
   image?: { src: string; alt: string }
+  /** Carrosséis de posts mostrados na galeria do card */
+  gallery?: PostSet[]
+}
+
+export interface PostSet {
+  title: string
+  slides: string[]
 }
 
 export interface ExperienceItem {

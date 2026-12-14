@@ -2,6 +2,11 @@ import type { Project } from '@/types'
 import semearImg from '@/assets/projetos/semear.png'
 import arrumaiImg from '@/assets/projetos/arrumai.png'
 
+// Posts da SyncForge: cada pasta em src/assets/posts/syncforge é um carrossel.
+const postFiles = import.meta.glob<string>('@/assets/posts/syncforge/*/*.webp', { eager: true, import: 'default' })
+const slidesOf = (folder: string) =>
+  Object.keys(postFiles).filter((k) => k.includes(`/${folder}/`)).sort().map((k) => postFiles[k])
+
 // Para ativar os botões de um projeto, preencha links.case, links.github ou links.site.
 export const projects: Project[] = [
   {
@@ -25,6 +30,19 @@ export const projects: Project[] = [
     stack: ['React', 'Vite', 'Node.js', 'MySQL'],
     links: { github: 'https://github.com/KarolayneDevs/Arrumai_Site' },
     image: { src: arrumaiImg, alt: 'Página inicial do arrumaí' },
+  },
+  {
+    id: 'syncforge', name: 'SyncForge', categories: ['Design'], status: 'Em andamento', role: 'Designer · Analista de Sistemas',
+    summary: 'Crio os posts do Instagram da SyncForge: carrosséis que apresentam os sistemas da empresa, como o Operis, e mostram como um sistema de gestão resolve problemas reais de pequenos negócios.',
+    details: ['Calendário editorial com tema, formato e objetivo de cada post.', 'Carrosséis e stories: "3 mitos", lançamento do Operis, "Quanto você vendeu ontem?" e campanha de Natal.'],
+    stack: ['Design gráfico', 'Instagram', 'Calendário editorial'],
+    image: { src: slidesOf('1-mitos')[0], alt: 'Capa do carrossel "3 mitos que estão atrasando a sua empresa"' },
+    gallery: [
+      { title: '3 mitos', slides: slidesOf('1-mitos') },
+      { title: 'Lançamento Operis', slides: slidesOf('2-lancamento') },
+      { title: 'Quanto você vendeu?', slides: slidesOf('3-quanto-vendeu') },
+      { title: 'Natal', slides: slidesOf('4-natal') },
+    ],
   },
   {
     id: 'combraz', name: 'Combraz', categories: ['Design', 'Front-end'], status: 'Finalizado', role: 'Redesign web',
