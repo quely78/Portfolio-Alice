@@ -28,6 +28,7 @@ export function Contact() {
     { label: 'E-mail', value: profile.email, href: `mailto:${profile.email}` },
     { label: 'Telefone', value: profile.phone, href: profile.phoneHref },
     { label: 'LinkedIn', value: profile.name, href: profile.linkedin },
+    { label: 'Currículo', value: 'Baixar PDF', href: profile.resume },
     { label: 'Localização', value: profile.city },
   ]
 
@@ -43,7 +44,7 @@ export function Contact() {
             {items.map((i) => (
               <li key={i.label}>
                 <p className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-solimoes">{i.label}</p>
-                {i.href ? <a href={i.href} className="underline">{i.value}</a> : <p>{i.value}</p>}
+                {i.href ? <a href={i.href} className="underline" {...(i.href.startsWith('http') || i.href.endsWith('.pdf') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{i.value}</a> : <p>{i.value}</p>}
               </li>
             ))}
           </ul>
