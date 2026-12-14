@@ -1,8 +1,10 @@
 import type { ContactForm } from './schema'
 
-// Código do formulário no Formspree (formspree.io), definido em .env como VITE_FORMSPREE_ID.
-// Sem ele, o formulário volta a abrir o app de e-mail (veja mailto.ts).
-const formspreeId = import.meta.env.VITE_FORMSPREE_ID as string | undefined
+// Código do formulário no Formspree (final de https://formspree.io/f/xvkravpb).
+// Não é segredo: ele aparece no site publicado de qualquer jeito.
+// Dá para trocar sem mexer aqui definindo VITE_FORMSPREE_ID no .env ou na Vercel.
+// Se ficar vazio, o formulário volta a abrir o app de e-mail (veja mailto.ts).
+const formspreeId = (import.meta.env.VITE_FORMSPREE_ID as string | undefined) || 'xvkravpb'
 
 export const canSendDirectly = Boolean(formspreeId)
 
