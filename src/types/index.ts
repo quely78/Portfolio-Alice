@@ -6,13 +6,20 @@ export interface Project {
   id: string
   name: string
   categories: ProjectCategory[]
-  status: 'Em andamento' | 'Concluída' | 'Em planejamento'
+  status: 'Em andamento' | 'Finalizado' | 'Em planejamento'
   role: string
   summary: string
   details: string[]
   stack: string[]
   links?: { case?: string; github?: string; site?: string }
   image?: { src: string; alt: string }
+  /** Carrosséis de posts mostrados na galeria do card */
+  gallery?: PostSet[]
+}
+
+export interface PostSet {
+  title: string
+  slides: string[]
 }
 
 export interface ExperienceItem {
