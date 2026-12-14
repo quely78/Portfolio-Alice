@@ -11,7 +11,7 @@ export const projects: Project[] = [
     stack: ['React 18', 'Vite', 'Tailwind', 'TanStack Query'],
   },
   {
-    id: 'semear', name: 'SemeAR', categories: ['Full-stack', 'Produto'], status: 'Em andamento', role: 'Full-stack · Projeto de extensão',
+    id: 'semear', name: 'SemeAR', categories: ['Full-stack', 'Produto'], status: 'Finalizado', role: 'Full-stack · Projeto de extensão',
     summary: 'Sistema para as agricultoras da Amazon Carbon, em Rio Preto da Eva (AM), registrarem o plantio de forma simples. Projeto de extensão em que desenvolvo front-end e back-end e atuo como Product Owner.',
     details: ['Projeto de extensão, dividido em MVP e fase 2.', 'Sprints independentes para que ninguém fique bloqueado.'],
     stack: ['React', 'Vite', 'Node.js', 'Prisma', 'Docker'],
@@ -27,7 +27,7 @@ export const projects: Project[] = [
     image: { src: arrumaiImg, alt: 'Página inicial do arrumaí' },
   },
   {
-    id: 'combraz', name: 'Combraz', categories: ['Design', 'Front-end'], status: 'Concluída', role: 'Redesign web',
+    id: 'combraz', name: 'Combraz', categories: ['Design', 'Front-end'], status: 'Finalizado', role: 'Redesign web',
     summary: 'Redesign da landing page e das páginas de produto de uma empresa de móveis corporativos, com análise comparativa de antes e depois.',
     details: ['Análise comparativa de antes e depois, com capturas de tela.'],
     stack: ['HTML', 'CSS', 'Playwright'],

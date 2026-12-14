@@ -6,7 +6,7 @@ export interface Project {
   id: string
   name: string
   categories: ProjectCategory[]
-  status: 'Em andamento' | 'Concluída' | 'Em planejamento'
+  status: 'Em andamento' | 'Finalizado' | 'Em planejamento'
   role: string
   summary: string
   details: string[]
