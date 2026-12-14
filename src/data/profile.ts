@@ -1,9 +1,9 @@
 export const profile = {
   name: 'Alice Sombra',
   fullName: 'Alice Quely Teixeira Sombra',
-  role: 'Desenvolvedora Front-end',
+  role: 'Desenvolvedora Front-end e Designer',
   availability: 'Aberta a vagas júnior e projetos freelance',
-  tagline: 'Desenvolvo interfaces em React e lidero produtos do requisito à entrega.',
+  tagline: 'Desenvolvo interfaces em React, faço design e análise de sistemas e acompanho produtos do requisito à entrega.',
   location: 'Técnica de Informática e graduanda em Ciência da Computação · Manaus, AM',
   email: 'aliceqteixeira@gmail.com',
   phone: '(92) 99138-6264',
@@ -15,6 +15,6 @@ export const profile = {
   about: [
     'Sou graduanda em Ciência da Computação (8º período, UNINORTE) e desenvolvedora com foco em front-end, produto e design. Participo de todo o ciclo de uma solução, do levantamento de requisitos à implementação de interfaces com React, JavaScript e TypeScript.',
     'Liderei equipes de front-end e atuei como Product Owner em projetos como o Residuum, de gamificação para coleta de resíduos, e o SemeAR, de registro de plantio para agricultoras na Amazônia. Organizo o trabalho em sprints independentes para que o time avance sem bloqueios.',
-    'Estou aberta a novos desafios em desenvolvimento e produto.',
+    'Hoje sou Designer e Analista de Sistemas na SyncForge, onde crio a comunicação visual dos produtos, como o Operis, e participo da análise dos sistemas. Busco vagas júnior em desenvolvimento front-end, design de produto ou análise de sistemas.',
   ],
 } as const
