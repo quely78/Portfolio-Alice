@@ -1,7 +1,11 @@
-export function SectionTitle({ before, highlight }: { before: string; highlight: string }) {
+// Título de seção em pixel, centralizado, com uma linha tracejada de cada lado.
+export function SectionTitle({ title }: { title: string }) {
+  const line = 'hidden h-[2px] flex-1 sm:block bg-[repeating-linear-gradient(90deg,rgb(var(--accent))_0_10px,transparent_10px_16px)] opacity-70'
   return (
-    <h2 className="mb-8 text-center text-3xl font-bold tracking-tight sm:text-4xl">
-      {before} <span className="text-accent-text">{highlight}</span>
-    </h2>
+    <div className="mb-10 flex items-center justify-center gap-5">
+      <span aria-hidden="true" className={line} />
+      <h2 className="pixel-3d-sm text-center font-pixel text-4xl leading-none sm:shrink-0 sm:text-6xl">{title}</h2>
+      <span aria-hidden="true" className={line} />
+    </div>
   )
 }

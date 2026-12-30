@@ -1,37 +1,64 @@
+import { ArrowUpRight } from 'lucide-react'
 import { profile } from '@/data/profile'
 
 const quick = [
-  ['#topo', 'Início'], ['#sobre', 'Sobre'], ['#experiencia', 'Experiência'], ['#projetos', 'Projetos'], ['#contato', 'Contato'],
+  ['#topo', 'Início'], ['#sobre', 'Sobre'], ['#projetos', 'Projetos'], ['#experiencia', 'Experiência'], ['#tecnologias', 'Tecnologias'], ['#contato', 'Contato'],
 ]
 
+const social = [
+  [profile.github, 'GitHub'],
+  [profile.linkedin, 'LinkedIn'],
+  [`mailto:${profile.email}`, 'Enviar e-mail'],
+]
+
+const colTitle = 'mb-3 font-pixel text-lg text-accent-text'
+const link = 'inline-flex items-center gap-1.5 py-1.5 font-bold hover:text-accent-text'
+
+// Rodapé tradicional: nome e frase à esquerda, colunas de links rápidos e redes sociais à direita,
+// e o nome gigante fechando a página.
 export function Footer() {
   return (
-    <footer className="mx-auto mt-20 max-w-5xl border-t border-line px-4 pb-8">
-      <div className="grid gap-8 pt-9 text-center md:grid-cols-[1.4fr_1fr_1fr] md:text-left">
-        <div>
-          <strong className="text-xl text-accent-text">{profile.name}</strong>
-          <p className="mx-auto mt-2 max-w-sm text-sm text-muted md:mx-0">
+    <footer className="overflow-hidden">
+      <div className="mx-auto grid max-w-5xl gap-10 px-4 pt-10 sm:grid-cols-2 md:grid-cols-[2fr_1fr_1fr]">
+        <div className="sm:col-span-2 md:col-span-1">
+          <p className="pixel-3d-sm font-pixel text-3xl leading-none">{profile.name}</p>
+          <p className="mt-4 max-w-xs text-muted">
             Desenvolvedora front-end em Manaus. Crio interfaces e conduzo produtos do requisito à entrega.
           </p>
         </div>
-        <nav aria-label="Links rápidos" className="grid gap-2 text-sm">
-          <h4 className="font-bold">Links rápidos</h4>
-          {quick.map(([href, label]) => (
-            <a key={href} href={href} className="text-muted hover:text-accent-text">{label}</a>
-          ))}
+
+        <nav aria-label="Links rápidos">
+          <h2 className={colTitle}>Links rápidos</h2>
+          <ul>
+            {quick.map(([href, label]) => (
+              <li key={href}><a href={href} className={link}>{label}</a></li>
+            ))}
+          </ul>
         </nav>
-        <div className="text-sm">
-          <h4 className="mb-2 font-bold">Redes sociais</h4>
-          <div className="flex justify-center gap-3 md:justify-start">
-            <a href={profile.github} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-line bg-surface px-3 py-2">GitHub</a>
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-line bg-surface px-3 py-2">LinkedIn</a>
-            <a href={`mailto:${profile.email}`} className="rounded-xl border border-line bg-surface px-3 py-2">E-mail</a>
-          </div>
+
+        <div>
+          <h2 className={colTitle}>Redes sociais</h2>
+          <ul>
+            {social.map(([href, label]) => (
+              <li key={label}>
+                <a href={href} className={link} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                  {label}
+                  <ArrowUpRight aria-hidden="true" className="size-4" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-      <div className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-line pt-5 text-sm text-muted">
+
+      {/* Nome gigante e apagado ocupando a largura toda da tela */}
+      <p aria-hidden="true" className="mt-6 select-none whitespace-nowrap text-center font-script text-[18.5vw] leading-[1.15] text-accent/20">
+        {profile.name}
+      </p>
+
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 pb-6 font-pixel text-lg text-muted">
         <span>© {new Date().getFullYear()} {profile.name}</span>
-        <a href="#topo" className="hover:text-accent-text">↑ Voltar ao topo</a>
+        <a href="#topo" className="py-2 hover:text-accent-text">↑ Voltar ao topo</a>
       </div>
     </footer>
   )

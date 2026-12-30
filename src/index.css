@@ -2,31 +2,68 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Tema claro (padrão): verde escuro */
+/* Tema claro: "dia" — creme com tinta noite e destaque ameixa */
 :root {
-  --bg: 248 243 233;
-  --surface: 253 251 246;
-  --surface-2: 239 231 214;
-  --fg: 58 46 34;
-  --muted: 107 93 77;
-  --line: 224 214 195;
-  --accent: 63 94 59;
-  --accent-text: 47 74 45;
-  --accent-ink: 248 243 233;
-  --mascot-filter: none;
+  --bg: 247 235 244;
+  --surface: 255 255 255;
+  --surface-2: 238 219 233;
+  --fg: 30 16 34;
+  --muted: 86 58 90;
+  --line: 212 168 203;
+  --accent: 160 40 145;
+  --accent-text: 128 26 116;
+  --accent-ink: 255 255 255;
+  --glow: 214 92 200;
+  /* O brilho em volta dos títulos só existe à noite; de dia ele borra a letra escura */
+  --glow-a: 0;
+  /* Contorno de botões e campos: 3:1 ou mais contra o fundo */
+  --control: 150 85 142;
+  /* Camadas da sombra dos títulos em pixel (de cima para baixo) */
+  --shade-1: 176 56 159;
+  --shade-2: 214 92 200;
+  --shade-3: 240 170 225;
+  /* Cidade em pixel art: morros ao fundo, prédios (e o chão da apresentação) e janelas */
+  /* Cor do topo do céu da apresentação: a abertura esfuma até ela, sem linha entre as telas */
+  --sky-top: 233 203 231;
+  /* Telas com ondas (abertura e contato): linhas, estrelas e clarão do horizonte */
+  --wave-1: 160 40 145;
+  --wave-2: 128 26 116;
+  --wave-star: 255 255 255;
+  --wave-glow: 255 255 255;
+  /* Mensagens de erro do formulário */
+  --danger: 176 0 44;
+  --city-hill: 214 150 205;
+  --city-building: 58 26 64;
+  --city-window: 255 170 235;
 }
 
-/* Tema escuro: laranja */
+/* Tema escuro: "noite" — o mesmo céu roxo do banner do GitHub.
+   A classe também vai em painéis que são sempre noite (abertura, contato, capas). */
 .dark {
-  --bg: 47 37 27;
-  --surface: 58 46 34;
-  --surface-2: 70 57 43;
-  --fg: 248 243 233;
-  --muted: 205 191 168;
-  --line: 84 70 58;
-  --accent: 203 124 78;
-  --accent-text: 229 155 112;
-  --accent-ink: 58 46 34;
+  --bg: 30 16 34;
+  --surface: 42 22 48;
+  --surface-2: 58 31 66;
+  --fg: 248 239 230;
+  --muted: 212 186 214;
+  --line: 92 47 99;
+  --accent: 255 19 240;
+  --accent-text: 245 123 232;
+  --accent-ink: 30 16 34;
+  --glow: 255 19 240;
+  --control: 160 105 168;
+  --shade-1: 255 19 240;
+  --shade-2: 176 56 159;
+  --shade-3: 90 29 85;
+  --glow-a: 0.45;
+  --sky-top: 20 10 23;
+  --wave-1: 255 19 240;
+  --wave-2: 214 92 200;
+  --wave-star: 248 243 233;
+  --wave-glow: 255 19 240;
+  --danger: 255 209 102;
+  --city-hill: 74 33 80;
+  --city-building: 20 10 23;
+  --city-window: 214 92 200;
 }
 
 @layer base {
@@ -37,8 +74,138 @@
     font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
     line-height: 1.55;
   }
+  /* Estrelas fracas e fixas no fundo (só no tema escuro) */
+  .dark body {
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, rgb(248 243 233 / 0.5), transparent 60%),
+      radial-gradient(1px 1px at 68% 7%, rgb(248 243 233 / 0.35), transparent 60%),
+      radial-gradient(1.5px 1.5px at 42% 52%, rgb(214 92 200 / 0.45), transparent 60%),
+      radial-gradient(1px 1px at 88% 64%, rgb(248 243 233 / 0.4), transparent 60%),
+      radial-gradient(1px 1px at 25% 82%, rgb(248 243 233 / 0.3), transparent 60%);
+    background-size: 520px 520px;
+    background-attachment: fixed;
+  }
   :focus-visible { @apply outline outline-2 outline-offset-2 outline-accent; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+@layer components {
+  /* Painel de console: cantos retos, colchetes de mira nos quatro cantos e sombra deslocada */
+  .hud {
+    position: relative;
+    border: 1.5px solid rgb(var(--line));
+    background-color: rgb(var(--surface));
+    box-shadow: 5px 5px 0 0 rgb(var(--accent) / 0.3);
+  }
+  .hud::before {
+    content: '';
+    position: absolute;
+    inset: -1.5px;
+    pointer-events: none;
+    --c: rgb(var(--accent));
+    background:
+      linear-gradient(var(--c) 0 0) top left / 16px 2px,
+      linear-gradient(var(--c) 0 0) top left / 2px 16px,
+      linear-gradient(var(--c) 0 0) top right / 16px 2px,
+      linear-gradient(var(--c) 0 0) top right / 2px 16px,
+      linear-gradient(var(--c) 0 0) bottom left / 16px 2px,
+      linear-gradient(var(--c) 0 0) bottom left / 2px 16px,
+      linear-gradient(var(--c) 0 0) bottom right / 16px 2px,
+      linear-gradient(var(--c) 0 0) bottom right / 2px 16px;
+    background-repeat: no-repeat;
+  }
+
+  /* A Jersey 10 tem letras baixas: igualamos a altura das minúsculas à do texto normal */
+  .font-pixel { font-size-adjust: ex-height 0.6; letter-spacing: 0.02em; }
+
+  /* Profundidade em camadas, igual ao título da abertura */
+  .pixel-3d {
+    text-shadow: 0 2px 0 rgb(var(--shade-1)), 0 4px 0 rgb(var(--shade-2)), 0 6px 0 rgb(var(--shade-3)), 0 0 28px rgb(var(--glow) / var(--glow-a));
+  }
+  .pixel-3d-sm {
+    text-shadow: 0 2px 0 rgb(var(--shade-1)), 0 4px 0 rgb(var(--shade-3));
+  }
+
+  /* Céu da apresentação. Dia: entardecer rosa com clarão do sol. Noite: holofote neon atrás do nome. */
+  .hero-sky {
+    background:
+      radial-gradient(ellipse 55% 55% at 50% 42%, rgb(255 255 255 / 0.9), transparent 70%),
+      linear-gradient(180deg, #e9cbe7 0%, #f8d9ec 55%, #ffd6c7 100%);
+  }
+  .dark .hero-sky {
+    background:
+      radial-gradient(ellipse 50% 55% at 50% 42%, rgb(255 19 240 / 0.32), transparent 70%),
+      linear-gradient(180deg, #140a17 0%, #1e1022 55%, #3a1640 100%);
+  }
+
+  /* Fundo das telas com ondas. Dia: céu rosa claro. Noite: o roxo do banner. */
+  .wave-sky { background: linear-gradient(180deg, #f6e2f1 0%, #f1d3ec 55%, #e9cbe7 100%); }
+  .dark .wave-sky { background: linear-gradient(180deg, #140a17 0%, #1e1022 50%, #2a1430 100%); }
+
+  /* Título da abertura: letra clara com 5 camadas neon à noite; tinta escura com camadas rosa de dia */
+  .intro-title {
+    color: rgb(var(--fg));
+    text-shadow: 0 2px 0 rgb(var(--shade-1)), 0 4px 0 rgb(var(--shade-2)), 0 6px 0 rgb(var(--shade-3));
+  }
+  .dark .intro-title {
+    color: #f8efe6;
+    text-shadow: 0 2px 0 #ff13f0, 0 4px 0 #d65cc8, 0 6px 0 #b0389f, 0 8px 0 #8a2a7d, 0 10px 0 #5a1d55, 0 0 30px rgba(255, 19, 240, 0.7);
+  }
+
+  /* Nome em letra cursiva (só o nome usa esta fonte): de dia, tinta escura com sombra rosa; de noite, letreiro de neon aceso */
+  .neon-sign {
+    color: rgb(var(--fg));
+    text-shadow: 0.025em 0.025em 0 rgb(var(--shade-2)), 0.05em 0.05em 0 rgb(var(--shade-3));
+  }
+  .dark .neon-sign {
+    color: #fff7fb;
+    text-shadow:
+      0 0 0.03em rgb(255 255 255 / 0.55),
+      0 0 0.12em rgb(255 19 240 / 0.9),
+      0 0 0.34em rgb(255 19 240 / 0.6),
+      0.025em 0.025em 0 #b0389f;
+  }
+
+  /* Linhas de TV antiga: só em painéis decorativos, nunca por cima de texto corrido */
+  .scanlines {
+    pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.05) 0 1px, transparent 1px 3px);
+  }
+  .dark .scanlines { background: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.18) 0 1px, transparent 1px 3px); }
+
+  /* Chão em grade com perspectiva (parado) */
+  .grid-floor {
+    background-image:
+      linear-gradient(rgb(255 19 240 / 0.45) 1.5px, transparent 1.5px),
+      linear-gradient(90deg, rgb(214 92 200 / 0.35) 1.5px, transparent 1.5px);
+    background-size: 48px 48px;
+    background-position: center top;
+    transform: perspective(260px) rotateX(62deg);
+    transform-origin: center top;
+    mask-image: linear-gradient(to bottom, transparent, black 35%);
+  }
+}
+
+/* Céu da apresentação: nuvens passando e lua/sol flutuando */
+@keyframes drift { from { transform: translateX(-18px); } to { transform: translateX(26px); } }
+@keyframes float { from { transform: translateY(-5px); } to { transform: translateY(7px); } }
+.anim-drift { animation: drift 16s ease-in-out infinite alternate; }
+.anim-drift-slow { animation: drift 26s ease-in-out infinite alternate-reverse; }
+.anim-float { animation: float 5s ease-in-out infinite alternate; }
+
+/* Gatinho dormindo do "Sobre mim": o corpo respira (estica a partir do chão) e os Z sobem e somem */
+.sleepy-cat { overflow: visible; filter: drop-shadow(0 0 14px rgb(157 111 240 / var(--glow-a))); }
+.sleepy-cat .cat-breath { transform-box: fill-box; transform-origin: 50% 100%; animation: cat-breath 3.4s ease-in-out infinite alternate; }
+.sleepy-cat .cat-z { opacity: 0; animation: cat-z 3.6s ease-in-out infinite; }
+@keyframes cat-breath { from { transform: scale(1, 1); } to { transform: scale(1.012, 1.07); } }
+@keyframes cat-z {
+  0% { opacity: 0; transform: translate(-1.6px, 2px); }
+  25%, 65% { opacity: 1; }
+  100% { opacity: 0; transform: translate(1.8px, -2.4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-drift, .anim-drift-slow, .anim-float { animation: none; }
 }
 
 @layer utilities {

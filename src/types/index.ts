@@ -35,14 +35,12 @@ export interface ExperienceItem {
 
 export interface TechItem {
   name: string
-  /** URL da logo oficial da tecnologia */
+  /** Caminho da logo oficial da tecnologia (public/tech) */
   logo?: string
   /** Ícone usado quando não existe logo (práticas, conceitos) */
   icon?: LucideIcon
-  /** Logo preta que precisa clarear no tema escuro */
+  /** Logo toda preta, sem letras vazadas: fica branca no tema escuro */
   invertDark?: boolean
-  /** Logo escura que ganha contorno claro no tema escuro */
-  outlineDark?: boolean
 }
 
 export interface TechGroup {
