@@ -89,6 +89,45 @@
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 }
 
+@layer components {
+  /* Painel de console: cantos retos, colchetes de mira nos quatro cantos e sombra deslocada */
+  .hud {
+    position: relative;
+    border: 1.5px solid rgb(var(--line));
+    background-color: rgb(var(--surface));
+    box-shadow: 5px 5px 0 0 rgb(var(--accent) / 0.3);
+  }
+  .hud::before {
+    content: '';
+    position: absolute;
+    inset: -1.5px;
+    pointer-events: none;
+    --c: rgb(var(--accent));
+    background:
+      linear-gradient(var(--c) 0 0) top left / 16px 2px,
+      linear-gradient(var(--c) 0 0) top left / 2px 16px,
+      linear-gradient(var(--c) 0 0) top right / 16px 2px,
+      linear-gradient(var(--c) 0 0) top right / 2px 16px,
+      linear-gradient(var(--c) 0 0) bottom left / 16px 2px,
+      linear-gradient(var(--c) 0 0) bottom left / 2px 16px,
+      linear-gradient(var(--c) 0 0) bottom right / 16px 2px,
+      linear-gradient(var(--c) 0 0) bottom right / 2px 16px;
+    background-repeat: no-repeat;
+  }
+
+  /* A Jersey 10 tem letras baixas: igualamos a altura das minúsculas à do texto normal */
+  .font-pixel { font-size-adjust: ex-height 0.6; letter-spacing: 0.02em; }
+
+  /* Profundidade em camadas, igual ao título da abertura */
+  .pixel-3d {
+    text-shadow: 0 2px 0 rgb(var(--shade-1)), 0 4px 0 rgb(var(--shade-2)), 0 6px 0 rgb(var(--shade-3)), 0 0 28px rgb(var(--glow) / var(--glow-a));
+  }
+  .pixel-3d-sm {
+    text-shadow: 0 2px 0 rgb(var(--shade-1)), 0 4px 0 rgb(var(--shade-3));
+  }
+
+}
+
 @layer utilities {
   .text-xs {
     font-size: clamp(0.8rem, 0.76rem + 0.15vw, 0.9rem);
