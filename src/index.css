@@ -126,6 +126,32 @@
     text-shadow: 0 2px 0 rgb(var(--shade-1)), 0 4px 0 rgb(var(--shade-3));
   }
 
+  /* Céu da apresentação. Dia: entardecer rosa com clarão do sol. Noite: holofote neon atrás do nome. */
+  .hero-sky {
+    background:
+      radial-gradient(ellipse 55% 55% at 50% 42%, rgb(255 255 255 / 0.9), transparent 70%),
+      linear-gradient(180deg, #e9cbe7 0%, #f8d9ec 55%, #ffd6c7 100%);
+  }
+  .dark .hero-sky {
+    background:
+      radial-gradient(ellipse 50% 55% at 50% 42%, rgb(255 19 240 / 0.32), transparent 70%),
+      linear-gradient(180deg, #140a17 0%, #1e1022 55%, #3a1640 100%);
+  }
+
+  /* Nome em letra cursiva (só o nome usa esta fonte): de dia, tinta escura com sombra rosa; de noite, letreiro de neon aceso */
+  .neon-sign {
+    color: rgb(var(--fg));
+    text-shadow: 0.025em 0.025em 0 rgb(var(--shade-2)), 0.05em 0.05em 0 rgb(var(--shade-3));
+  }
+  .dark .neon-sign {
+    color: #fff7fb;
+    text-shadow:
+      0 0 0.03em rgb(255 255 255 / 0.55),
+      0 0 0.12em rgb(255 19 240 / 0.9),
+      0 0 0.34em rgb(255 19 240 / 0.6),
+      0.025em 0.025em 0 #b0389f;
+  }
+
 }
 
 @layer utilities {
