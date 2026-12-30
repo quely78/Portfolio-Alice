@@ -166,6 +166,24 @@
       0.025em 0.025em 0 #b0389f;
   }
 
+  /* Linhas de TV antiga: só em painéis decorativos, nunca por cima de texto corrido */
+  .scanlines {
+    pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.05) 0 1px, transparent 1px 3px);
+  }
+  .dark .scanlines { background: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.18) 0 1px, transparent 1px 3px); }
+
+  /* Chão em grade com perspectiva (parado) */
+  .grid-floor {
+    background-image:
+      linear-gradient(rgb(255 19 240 / 0.45) 1.5px, transparent 1.5px),
+      linear-gradient(90deg, rgb(214 92 200 / 0.35) 1.5px, transparent 1.5px);
+    background-size: 48px 48px;
+    background-position: center top;
+    transform: perspective(260px) rotateX(62deg);
+    transform-origin: center top;
+    mask-image: linear-gradient(to bottom, transparent, black 35%);
+  }
 }
 
 @layer utilities {
