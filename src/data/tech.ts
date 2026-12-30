@@ -3,39 +3,39 @@ import {
 } from 'lucide-react'
 import type { TechGroup } from '@/types'
 
-// Logos coloridas: Devicon (versão fixa) e Simple Icons (cor oficial da marca).
-const devicon = (path: string) => `https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${path}.svg`
-const simple = (slug: string) => `https://cdn.simpleicons.org/${slug}`
+// Logos guardadas no próprio projeto (public/tech), para não dependerem de sites de terceiros.
+// Origem: Devicon v2.16.0 (licença MIT) e Simple Icons (CC0), nas cores oficiais das marcas.
+const logo = (slug: string) => `/tech/${slug}.svg`
 
 export const tech: TechGroup[] = [
   {
     title: 'Front-end e mobile',
     icon: MonitorSmartphone,
     items: [
-      { name: 'React', logo: devicon('react/react-original') },
-      { name: 'React Native', logo: devicon('react/react-original') },
-      { name: 'Expo', logo: simple('expo'), invertDark: true },
-      { name: 'Vite', logo: devicon('vitejs/vitejs-original') },
-      { name: 'Tailwind', logo: devicon('tailwindcss/tailwindcss-original') },
-      { name: 'TanStack Query', logo: simple('reactquery') },
+      { name: 'React', logo: logo('react') },
+      { name: 'React Native', logo: logo('react') },
+      { name: 'Expo', logo: logo('expo'), invertDark: true },
+      { name: 'Vite', logo: logo('vitejs') },
+      { name: 'Tailwind', logo: logo('tailwindcss') },
+      { name: 'TanStack Query', logo: logo('reactquery') },
       { name: 'Zustand', icon: Boxes },
-      { name: 'React Hook Form', logo: simple('reacthookform') },
-      { name: 'Zod', logo: simple('zod') },
-      { name: 'HTML', logo: devicon('html5/html5-original') },
-      { name: 'CSS', logo: devicon('css3/css3-original') },
+      { name: 'React Hook Form', logo: logo('reacthookform') },
+      { name: 'Zod', logo: logo('zod') },
+      { name: 'HTML', logo: logo('html5') },
+      { name: 'CSS', logo: logo('css3') },
     ],
   },
   {
     title: 'Back-end e dados',
     icon: Server,
     items: [
-      { name: 'Firebase', logo: devicon('firebase/firebase-original') },
-      { name: 'Python', logo: devicon('python/python-original') },
-      { name: 'pytest', logo: devicon('pytest/pytest-original') },
-      { name: 'Google Maps API', logo: simple('googlemaps') },
-      { name: 'Git', logo: devicon('git/git-original') },
-      { name: 'GitHub', logo: devicon('github/github-original'), invertDark: true },
-      { name: 'Vercel', logo: devicon('vercel/vercel-original'), invertDark: true },
+      { name: 'Firebase', logo: logo('firebase') },
+      { name: 'Python', logo: logo('python') },
+      { name: 'pytest', logo: logo('pytest') },
+      { name: 'Google Maps API', logo: logo('googlemaps') },
+      { name: 'Git', logo: logo('git') },
+      { name: 'GitHub', logo: logo('github') },
+      { name: 'Vercel', logo: logo('vercel'), invertDark: true },
     ],
   },
   {
@@ -45,7 +45,7 @@ export const tech: TechGroup[] = [
       { name: 'Backlog', icon: ListTodo },
       { name: 'Sprints', icon: Timer },
       { name: 'User stories', icon: BookOpen },
-      { name: 'Gherkin', logo: simple('cucumber') },
+      { name: 'Gherkin', logo: logo('cucumber') },
       { name: 'Design system', icon: Component },
       { name: 'Identidade visual', icon: Palette },
       { name: 'Protótipos em HTML', icon: CodeXml },
@@ -55,11 +55,11 @@ export const tech: TechGroup[] = [
     title: 'Arte e jogos',
     icon: Gamepad2,
     items: [
-      { name: 'Illustrator', logo: devicon('illustrator/illustrator-plain') },
-      { name: 'Photoshop', logo: devicon('photoshop/photoshop-plain'), outlineDark: true },
-      { name: 'Krita', logo: simple('krita') },
-      { name: 'Construct 3', logo: simple('construct3') },
-      { name: 'GameMaker', logo: simple('gamemaker'), invertDark: true },
+      { name: 'Illustrator', logo: logo('illustrator') },
+      { name: 'Photoshop', logo: logo('photoshop') },
+      { name: 'Krita', logo: logo('krita') },
+      { name: 'Construct 3', logo: logo('construct3') },
+      { name: 'GameMaker', logo: logo('gamemaker'), invertDark: true },
     ],
   },
 ]
