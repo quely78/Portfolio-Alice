@@ -138,6 +138,20 @@
       linear-gradient(180deg, #140a17 0%, #1e1022 55%, #3a1640 100%);
   }
 
+  /* Fundo das telas com ondas. Dia: céu rosa claro. Noite: o roxo do banner. */
+  .wave-sky { background: linear-gradient(180deg, #f6e2f1 0%, #f1d3ec 55%, #e9cbe7 100%); }
+  .dark .wave-sky { background: linear-gradient(180deg, #140a17 0%, #1e1022 50%, #2a1430 100%); }
+
+  /* Título da abertura: letra clara com 5 camadas neon à noite; tinta escura com camadas rosa de dia */
+  .intro-title {
+    color: rgb(var(--fg));
+    text-shadow: 0 2px 0 rgb(var(--shade-1)), 0 4px 0 rgb(var(--shade-2)), 0 6px 0 rgb(var(--shade-3));
+  }
+  .dark .intro-title {
+    color: #f8efe6;
+    text-shadow: 0 2px 0 #ff13f0, 0 4px 0 #d65cc8, 0 6px 0 #b0389f, 0 8px 0 #8a2a7d, 0 10px 0 #5a1d55, 0 0 30px rgba(255, 19, 240, 0.7);
+  }
+
   /* Nome em letra cursiva (só o nome usa esta fonte): de dia, tinta escura com sombra rosa; de noite, letreiro de neon aceso */
   .neon-sign {
     color: rgb(var(--fg));
