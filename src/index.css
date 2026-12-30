@@ -2,31 +2,68 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Tema claro (padrão): verde escuro */
+/* Tema claro: "dia" — creme com tinta noite e destaque ameixa */
 :root {
-  --bg: 248 243 233;
-  --surface: 253 251 246;
-  --surface-2: 239 231 214;
-  --fg: 58 46 34;
-  --muted: 107 93 77;
-  --line: 224 214 195;
-  --accent: 63 94 59;
-  --accent-text: 47 74 45;
-  --accent-ink: 248 243 233;
-  --mascot-filter: none;
+  --bg: 247 235 244;
+  --surface: 255 255 255;
+  --surface-2: 238 219 233;
+  --fg: 30 16 34;
+  --muted: 86 58 90;
+  --line: 212 168 203;
+  --accent: 160 40 145;
+  --accent-text: 128 26 116;
+  --accent-ink: 255 255 255;
+  --glow: 214 92 200;
+  /* O brilho em volta dos títulos só existe à noite; de dia ele borra a letra escura */
+  --glow-a: 0;
+  /* Contorno de botões e campos: 3:1 ou mais contra o fundo */
+  --control: 150 85 142;
+  /* Camadas da sombra dos títulos em pixel (de cima para baixo) */
+  --shade-1: 176 56 159;
+  --shade-2: 214 92 200;
+  --shade-3: 240 170 225;
+  /* Cidade em pixel art: morros ao fundo, prédios (e o chão da apresentação) e janelas */
+  /* Cor do topo do céu da apresentação: a abertura esfuma até ela, sem linha entre as telas */
+  --sky-top: 233 203 231;
+  /* Telas com ondas (abertura e contato): linhas, estrelas e clarão do horizonte */
+  --wave-1: 160 40 145;
+  --wave-2: 128 26 116;
+  --wave-star: 255 255 255;
+  --wave-glow: 255 255 255;
+  /* Mensagens de erro do formulário */
+  --danger: 176 0 44;
+  --city-hill: 214 150 205;
+  --city-building: 58 26 64;
+  --city-window: 255 170 235;
 }
 
-/* Tema escuro: laranja */
+/* Tema escuro: "noite" — o mesmo céu roxo do banner do GitHub.
+   A classe também vai em painéis que são sempre noite (abertura, contato, capas). */
 .dark {
-  --bg: 47 37 27;
-  --surface: 58 46 34;
-  --surface-2: 70 57 43;
-  --fg: 248 243 233;
-  --muted: 205 191 168;
-  --line: 84 70 58;
-  --accent: 203 124 78;
-  --accent-text: 229 155 112;
-  --accent-ink: 58 46 34;
+  --bg: 30 16 34;
+  --surface: 42 22 48;
+  --surface-2: 58 31 66;
+  --fg: 248 239 230;
+  --muted: 212 186 214;
+  --line: 92 47 99;
+  --accent: 255 19 240;
+  --accent-text: 245 123 232;
+  --accent-ink: 30 16 34;
+  --glow: 255 19 240;
+  --control: 160 105 168;
+  --shade-1: 255 19 240;
+  --shade-2: 176 56 159;
+  --shade-3: 90 29 85;
+  --glow-a: 0.45;
+  --sky-top: 20 10 23;
+  --wave-1: 255 19 240;
+  --wave-2: 214 92 200;
+  --wave-star: 248 243 233;
+  --wave-glow: 255 19 240;
+  --danger: 255 209 102;
+  --city-hill: 74 33 80;
+  --city-building: 20 10 23;
+  --city-window: 214 92 200;
 }
 
 @layer base {
@@ -36,6 +73,17 @@
     @apply bg-bg font-sans text-fg antialiased;
     font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
     line-height: 1.55;
+  }
+  /* Estrelas fracas e fixas no fundo (só no tema escuro) */
+  .dark body {
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, rgb(248 243 233 / 0.5), transparent 60%),
+      radial-gradient(1px 1px at 68% 7%, rgb(248 243 233 / 0.35), transparent 60%),
+      radial-gradient(1.5px 1.5px at 42% 52%, rgb(214 92 200 / 0.45), transparent 60%),
+      radial-gradient(1px 1px at 88% 64%, rgb(248 243 233 / 0.4), transparent 60%),
+      radial-gradient(1px 1px at 25% 82%, rgb(248 243 233 / 0.3), transparent 60%);
+    background-size: 520px 520px;
+    background-attachment: fixed;
   }
   :focus-visible { @apply outline outline-2 outline-offset-2 outline-accent; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
