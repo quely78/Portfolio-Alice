@@ -193,6 +193,17 @@
 .anim-drift-slow { animation: drift 26s ease-in-out infinite alternate-reverse; }
 .anim-float { animation: float 5s ease-in-out infinite alternate; }
 
+/* Gatinho dormindo do "Sobre mim": o corpo respira (estica a partir do chão) e os Z sobem e somem */
+.sleepy-cat { overflow: visible; filter: drop-shadow(0 0 14px rgb(157 111 240 / var(--glow-a))); }
+.sleepy-cat .cat-breath { transform-box: fill-box; transform-origin: 50% 100%; animation: cat-breath 3.4s ease-in-out infinite alternate; }
+.sleepy-cat .cat-z { opacity: 0; animation: cat-z 3.6s ease-in-out infinite; }
+@keyframes cat-breath { from { transform: scale(1, 1); } to { transform: scale(1.012, 1.07); } }
+@keyframes cat-z {
+  0% { opacity: 0; transform: translate(-1.6px, 2px); }
+  25%, 65% { opacity: 1; }
+  100% { opacity: 0; transform: translate(1.8px, -2.4px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .anim-drift, .anim-drift-slow, .anim-float { animation: none; }
 }
