@@ -82,7 +82,7 @@ export function Header() {
           aria-expanded={menuOpen}
           aria-controls="menu-celular"
           aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
-          className="grid size-11 shrink-0 place-items-center border-2 border-control text-accent-text hover:border-accent hover:bg-accent/10 md:hidden"
+          className="grid size-11 shrink-0 place-items-center text-accent-text hover:bg-accent/10 md:hidden"
         >
           {menuOpen ? <X aria-hidden="true" className="h-5 w-5" /> : <Menu aria-hidden="true" className="h-5 w-5" />}
         </button>

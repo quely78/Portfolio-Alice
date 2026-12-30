@@ -47,7 +47,7 @@ export function Contact() {
       <div aria-hidden="true" className="scanlines absolute inset-0 -z-10" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-bg to-transparent" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-bg to-transparent" />
-      <div className="relative mx-auto grid max-w-5xl gap-10 px-4 pb-64 pt-36 text-fg sm:pb-72 md:grid-cols-[1fr_1.1fr] md:items-start md:gap-14">
+      <div className="relative mx-auto grid max-w-5xl gap-10 px-4 pb-56 pt-24 text-fg sm:pt-36 sm:pb-72 md:grid-cols-[1fr_1.1fr] md:items-start md:gap-14">
         <div className="grid gap-5">
           <h2 className="pixel-3d font-pixel text-4xl leading-tight sm:text-5xl">
             Tem uma vaga ou um projeto? Vamos conversar.
