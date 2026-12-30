@@ -186,6 +186,17 @@
   }
 }
 
+/* Céu da apresentação: nuvens passando e lua/sol flutuando */
+@keyframes drift { from { transform: translateX(-18px); } to { transform: translateX(26px); } }
+@keyframes float { from { transform: translateY(-5px); } to { transform: translateY(7px); } }
+.anim-drift { animation: drift 16s ease-in-out infinite alternate; }
+.anim-drift-slow { animation: drift 26s ease-in-out infinite alternate-reverse; }
+.anim-float { animation: float 5s ease-in-out infinite alternate; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-drift, .anim-drift-slow, .anim-float { animation: none; }
+}
+
 @layer utilities {
   .text-xs {
     font-size: clamp(0.8rem, 0.76rem + 0.15vw, 0.9rem);
