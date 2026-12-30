@@ -19,8 +19,8 @@ const link = 'inline-flex items-center gap-1.5 py-1.5 font-bold hover:text-accen
 export function Footer() {
   return (
     <footer className="overflow-hidden">
-      <div className="mx-auto grid max-w-5xl gap-10 px-4 pt-10 sm:grid-cols-2 md:grid-cols-[2fr_1fr_1fr]">
-        <div className="sm:col-span-2 md:col-span-1">
+      <div className="mx-auto grid max-w-5xl grid-cols-2 gap-x-6 gap-y-8 px-4 pt-10 sm:gap-10 md:grid-cols-[2fr_1fr_1fr]">
+        <div className="col-span-2 md:col-span-1">
           <p className="pixel-3d-sm font-pixel text-3xl leading-none">{profile.name}</p>
           <p className="mt-4 max-w-xs text-muted">
             Desenvolvedora front-end em Manaus. Crio interfaces e conduzo produtos do requisito à entrega.
